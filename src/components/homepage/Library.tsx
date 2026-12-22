@@ -1,5 +1,3 @@
-import { Clock, Flame, Star } from 'lucide-react';
-import Image from 'next/image';
 import LibraryCard from '../shared/LibraryCard';
 import { ILibrary } from '@/types/library.type';
 
