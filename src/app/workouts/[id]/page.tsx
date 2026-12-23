@@ -129,7 +129,7 @@ const WorkoutDetailsPage = async ({ params }: IWorkoutDetailsPageProps) => {
                     <button className="flex items-center justify-center gap-2 bg-[#C4F82A] hover:bg-[#B4E622] text-black font-semibold text-sm px-6 py-3.5 rounded-xl transition-colors duration-300 cursor-pointer">
     
                         <CalendarPlus size={18} />
-                        Add to today's plan
+                        Add to today&apos;s plan
     
                     </button>
     

@@ -1,7 +1,12 @@
+"use client";
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import logo from '@/assets/logo.png';
+import Link from 'next/link';
 
 const Navbar = () => {
+    const pathname = usePathname();
+
     return (
         <div className="w-full bg-[#0F1012] border-b border-[#202124] text-white">
             <div className="container mx-auto min-h-[68px] px-5 flex flex-wrap items-center justify-between gap-4 py-4 sm:flex-nowrap sm:py-0">
@@ -21,14 +26,31 @@ const Navbar = () => {
                 </div>
 
                 {/* Navigation Links */}
+                {/* Navigation Links */}
                 <div className="flex items-center justify-center gap-1 order-3 w-full sm:order-none sm:w-auto">
-                    <div className="px-4 py-1.5 rounded-full bg-[#C4F82A]/10 text-[#C4F82A] text-[12px] font-medium cursor-pointer">
-                        Workouts
-                    </div>
 
-                    <div className="px-4 py-1.5 rounded-full text-[#9CA0A6] hover:text-[#C4F82A] text-[12px] cursor-pointer transition-colors">
+                    <Link
+                        href="/workouts"
+                        className={`px-4 py-1.5 rounded-full text-[12px] font-medium transition-colors
+        ${pathname === '/workouts'
+                                ? 'bg-[#C4F82A]/10 text-[#C4F82A]'
+                                : 'text-[#9CA0A6] hover:text-[#C4F82A]'
+                            }`}
+                    >
+                        Workouts
+                    </Link>
+
+                    <Link
+                        href="/myPlan"
+                        className={`px-4 py-1.5 rounded-full text-[12px] font-medium transition-colors
+        ${pathname === '/myPlan'
+                                ? 'bg-[#C4F82A]/10 text-[#C4F82A]'
+                                : 'text-[#9CA0A6] hover:text-[#C4F82A]'
+                            }`}
+                    >
                         My Plan
-                    </div>
+                    </Link>
+
                 </div>
 
                 {/* Right Side */}
