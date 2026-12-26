@@ -14,9 +14,31 @@ const MyPlanPage = () => {
 
     const { todaysPlan, save } = useContext(WorkoutsContext);
 
+    const [sortBy, setSortBy] = useState<"duration" | "name" | "difficulty">("duration");
+
     const [activeTab, setActiveTab] = useState("saved");
 
-    const activeData = activeTab === "today" ? todaysPlan : save;
+
+    const sortWorkouts = (libraries: ILibrary[]) => {
+        const sortedWorkOuts = [...libraries];
+
+        if (sortBy === "duration") {
+            sortedWorkOuts.sort((a, b) => b.duration - a.duration);
+        } else if (sortBy === "name") {
+            sortedWorkOuts.sort((a, b) => a.name.localeCompare(b.name));
+        } else if (sortBy === "difficulty") {
+            sortedWorkOuts.sort((a, b) => a.difficulty.localeCompare(b.difficulty));
+        }
+
+        return sortedWorkOuts;
+
+    }
+
+    const activeData = sortWorkouts(
+        activeTab === "today" ? todaysPlan : save
+    );
+
+
 
     return (
         <section className="min-h-screen bg-[#0F1012] text-white">
@@ -113,7 +135,8 @@ const MyPlanPage = () => {
                         </span>
 
                         <select
-                            defaultValue="duration"
+                            value={sortBy}
+                            onChange={(e) => setSortBy(e.target.value as "duration" | "name" | "difficulty")}
                             className="rounded-lg border border-[#25272B] bg-[#15181C] px-3 py-2 text-xs text-[#D1D1D1] outline-none cursor-pointer focus:border-[#C4F82A]"
                         >
                             <option value="duration">Duration</option>
