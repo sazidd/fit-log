@@ -1,10 +1,18 @@
 "use client";
+
+import LibraryCard from '@/components/shared/LibraryCard';
+import { WorkoutsContext } from '@/context/WorkoutsContext';
+import { ILibrary } from '@/types/library.type';
 import Link from 'next/link';
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 
 const MyPlanPage = () => {
 
+    const { todaysPlan, save } = useContext(WorkoutsContext);
+
     const [activeTab, setActiveTab] = useState("saved");
+
+    const activeData = activeTab === "today" ? todaysPlan : save;
 
     return (
         <section className="min-h-screen bg-[#0F1012] text-white">
@@ -107,25 +115,41 @@ const MyPlanPage = () => {
 
                 </div>
 
-                {/* Empty State */}
-                <div className="min-h-[320px] flex flex-col items-center justify-center rounded-xl border border-dashed border-[#25272B] bg-[#111316] px-5 py-12 text-center">
+                {/* Conditional Content */}
+                {
+                    activeData?.length > 0 ? (
 
-                    <h2 className="text-xl font-black uppercase tracking-wide">
-                        Nothing Here Yet
-                    </h2>
+                        /* Data Available */
+                        <div>
+                            {todaysPlan.map((library: ILibrary) => {
+                                return <LibraryCard key={library.id} library={library} />
+                            })}
+                        </div>
 
-                    <p className="mt-2 text-sm text-[#9CA0A6]">
-                        Browse the library and find exercises for your plan.
-                    </p>
+                    ) : (
 
-                    <Link
-                        href="/workouts"
-                        className="mt-6 rounded-full bg-[#C4F82A] px-6 py-3 text-xs font-bold text-black transition-all hover:bg-[#D4FF50]"
-                    >
-                        Go to workouts
-                    </Link>
+                        /* Empty State */
+                        <div className="min-h-[320px] flex flex-col items-center justify-center rounded-xl border border-dashed border-[#25272B] bg-[#111316] px-5 py-12 text-center">
 
-                </div>
+                            <h2 className="text-xl font-black uppercase tracking-wide">
+                                Nothing Here Yet
+                            </h2>
+
+                            <p className="mt-2 text-sm text-[#9CA0A6]">
+                                Browse the library and find exercises for your plan.
+                            </p>
+
+                            <Link
+                                href="/workouts"
+                                className="mt-6 rounded-full bg-[#C4F82A] px-6 py-3 text-xs font-bold text-black transition-all hover:bg-[#D4FF50]"
+                            >
+                                Go to workouts
+                            </Link>
+
+                        </div>
+
+                    )
+                }
 
             </div>
 

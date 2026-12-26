@@ -1,3 +1,5 @@
+import SaveButton from '@/components/workoutDetails/SaveButton';
+import TodaysPlanButton from '@/components/workoutDetails/TodaysPlanButton';
 import { ILibrary } from '@/types/library.type';
 import { Bookmark, CalendarPlus } from 'lucide-react';
 import Image from 'next/image';
@@ -126,19 +128,9 @@ const WorkoutDetailsPage = async ({ params }: IWorkoutDetailsPageProps) => {
                 {/* Action Buttons */}
                 <div className="flex flex-col sm:flex-row flex-wrap gap-3 mt-4">
     
-                    <button className="flex items-center justify-center gap-2 bg-[#C4F82A] hover:bg-[#B4E622] text-black font-semibold text-sm px-6 py-3.5 rounded-xl transition-colors duration-300 cursor-pointer">
+                    <TodaysPlanButton library={library}/>
     
-                        <CalendarPlus size={18} />
-                        Add to today&apos;s plan
-    
-                    </button>
-    
-                    <button className="flex items-center justify-center gap-2 border border-[#303136] hover:border-[#C4F82A] hover:text-[#C4F82A] text-white text-sm font-medium px-6 py-3.5 rounded-xl transition-colors duration-300 cursor-pointer">
-    
-                        <Bookmark size={18} />
-                        Save for later
-    
-                    </button>
+                    <SaveButton library={library}/>
     
                 </div>
     
