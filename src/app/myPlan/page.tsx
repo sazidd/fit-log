@@ -1,22 +1,50 @@
 "use client";
 
-import LibraryCard from '@/components/shared/LibraryCard';
 import { WorkoutsContext } from '@/context/WorkoutsContext';
 import { ILibrary } from '@/types/library.type';
 import Link from 'next/link';
 import React, { useContext, useState } from 'react';
-import { Clock, Star, Check, X } from 'lucide-react'
-import Image from 'next/image';
 import MyPlanCard from '@/components/shared/MyPlanCard';
 
 
 const MyPlanPage = () => {
 
-    const { todaysPlan, save } = useContext(WorkoutsContext);
+    const {
+        todaysPlan,
+        setTodaysPlan,
+        save,
+        setSave
+    } = useContext(WorkoutsContext);
 
     const [sortBy, setSortBy] = useState<"duration" | "name" | "difficulty">("duration");
 
     const [activeTab, setActiveTab] = useState("saved");
+
+
+    const [completedIds, setCompletedIds] = useState<number[]>([]);
+
+    const handleMarkAsDone = (id: number) => {
+        setCompletedIds((prev) => {
+            if (prev.includes(id)) {
+                return prev;
+            }
+
+            return [...prev, id];
+        });
+    };
+
+
+    const handleRemove = (id: number) => {
+        if (activeTab === "today") {
+            setTodaysPlan((prev) =>
+                prev.filter((library) => library.id !== id)
+            );
+        } else {
+            setSave((prev) =>
+                prev.filter((library) => library.id !== id)
+            );
+        }
+    };
 
 
     const sortWorkouts = (libraries: ILibrary[]) => {
@@ -36,9 +64,11 @@ const MyPlanPage = () => {
 
     const activeData = sortWorkouts(
         activeTab === "today" ? todaysPlan : save
+    ).filter((library, index, array) =>
+        index === array.findIndex((item) => item.id === library.id)
     );
 
-
+    console.log(activeData.map((library) => library.id));
 
     return (
         <section className="min-h-screen bg-[#0F1012] text-white">
@@ -84,7 +114,7 @@ const MyPlanPage = () => {
 
                     <div>
                         <p className="text-xs sm:text-sm text-[#9CA0A6]">
-                            Completed
+                            Calories
                         </p>
 
                         <h2 className="mt-2 text-3xl sm:text-4xl font-black">
@@ -157,7 +187,12 @@ const MyPlanPage = () => {
 
                             {activeData.map((library: ILibrary) => {
                                 return (
-                                    <MyPlanCard key={library.id} library={library} />
+                                    <MyPlanCard
+                                        key={library.id}
+                                        library={library}
+                                        isCompleted={completedIds.includes(library.id)}
+                                        onMarkAsDone={handleMarkAsDone}
+                                        onRemove={handleRemove} />
                                 );
                             })}
 

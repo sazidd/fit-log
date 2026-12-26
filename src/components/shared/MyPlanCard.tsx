@@ -7,9 +7,15 @@ import React from 'react';
 interface IMyPlanCardProps {
 
     library: ILibrary;
+    isCompleted: boolean;
+    onMarkAsDone: (id: number) => void;
+    onRemove: (id: number) => void;
 }
 
-const MyPlanCard = ({ library }: IMyPlanCardProps) => {
+const MyPlanCard = ({ library, isCompleted, onMarkAsDone, onRemove }: IMyPlanCardProps) => {
+
+
+
     return (
         <div
             className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 rounded-2xl border border-[#25272B] bg-[#15181C] p-4"
@@ -81,15 +87,25 @@ const MyPlanCard = ({ library }: IMyPlanCardProps) => {
                 {/* Mark as Done */}
                 <button
                     type="button"
-                    className="flex items-center justify-center gap-2 rounded-full bg-[#C4F82A] px-5 py-2.5 text-xs font-semibold text-black hover:bg-[#B4E622] transition-colors duration-300 cursor-pointer"
+                    onClick={() => onMarkAsDone(library.id)}
+                    disabled={isCompleted}
+                    className={`flex items-center justify-center gap-2
+        rounded-full px-5 py-2.5 text-xs font-semibold
+        transition-colors duration-300
+        ${isCompleted
+                            ? "bg-green-900/30 text-green-400 cursor-default"
+                            : "bg-[#C4F82A] text-black hover:bg-[#B4E622] cursor-pointer"
+                        }`}
                 >
                     <Check size={15} />
-                    Mark as Done
+                    {isCompleted ? "Completed" : "Mark as Done"}
                 </button>
 
                 {/* Remove Button */}
+                {/* Remove Button */}
                 <button
                     type="button"
+                    onClick={() => onRemove(library.id)}
                     aria-label="Remove exercise"
                     className="flex items-center justify-center p-2 text-[#9CA0A6] hover:text-red-500 transition-colors duration-300 cursor-pointer"
                 >

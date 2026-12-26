@@ -3,9 +3,12 @@ import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import logo from '@/assets/logo.png';
 import Link from 'next/link';
+import { useContext } from 'react';
+import { WorkoutsContext } from '@/context/WorkoutsContext';
 
 const Navbar = () => {
     const pathname = usePathname();
+    const { todaysPlan, save } = useContext(WorkoutsContext);
 
     return (
         <div className="w-full bg-[#0F1012] border-b border-[#202124] text-white">
@@ -55,25 +58,31 @@ const Navbar = () => {
 
                 {/* Right Side */}
                 <div className="flex items-center gap-5">
-                    <div className="flex items-center gap-2 cursor-pointer">
-                        <div className="text-[12px] text-[#D1D1D1]">
-                            Plan
-                        </div>
+                    <Link href="/myPlan">
+                        <div className="flex items-center gap-2 cursor-pointer">
+                            <div className="text-[12px] text-[#D1D1D1]">
+                                Plan
+                            </div>
 
-                        <div className="w-[18px] h-[18px] rounded-full bg-[#C4F82A] text-black flex items-center justify-center text-[10px] font-bold">
-                            0
+                            <div className="w-[18px] h-[18px] rounded-full bg-[#C4F82A] text-black flex items-center justify-center text-[10px] font-bold">
+                                {todaysPlan.length}
+                            </div>
                         </div>
-                    </div>
+                    </Link>
 
-                    <div className="flex items-center gap-2 cursor-pointer">
-                        <div className="text-[12px] text-[#9CA0A6]">
-                            Saved
-                        </div>
+                    <Link href="/myPlan">
+                        <div className="flex items-center gap-2 cursor-pointer">
+                            <div className="text-[12px] text-[#9CA0A6]">
+                                Saved
+                            </div>
 
-                        <div className="w-[18px] h-[18px] rounded-full border border-[#303136] text-[#9CA0A6] flex items-center justify-center text-[10px]">
-                            0
+                            <div className="w-[18px] h-[18px] rounded-full border border-[#303136] text-[#9CA0A6] flex items-center justify-center text-[10px]">
+                                {save.length}
+                            </div>
                         </div>
-                    </div>
+                    </Link>
+
+
                 </div>
 
             </div>
