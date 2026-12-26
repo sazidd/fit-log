@@ -5,6 +5,10 @@ import { WorkoutsContext } from '@/context/WorkoutsContext';
 import { ILibrary } from '@/types/library.type';
 import Link from 'next/link';
 import React, { useContext, useState } from 'react';
+import { Clock, Star, Check, X } from 'lucide-react'
+import Image from 'next/image';
+import MyPlanCard from '@/components/shared/MyPlanCard';
+
 
 const MyPlanPage = () => {
 
@@ -39,7 +43,7 @@ const MyPlanPage = () => {
                         </p>
 
                         <h2 className="mt-2 text-3xl sm:text-4xl font-black text-[#C4F82A]">
-                            2
+                            {activeData.length}
                         </h2>
                     </div>
 
@@ -49,7 +53,10 @@ const MyPlanPage = () => {
                         </p>
 
                         <h2 className="mt-2 text-3xl sm:text-4xl font-black">
-                            23
+                            {activeData.reduce((acc, currentItem) => {
+                                const totalMinutes = currentItem.duration + acc;
+                                return totalMinutes;
+                            }, 0)}
                         </h2>
                     </div>
 
@@ -59,7 +66,10 @@ const MyPlanPage = () => {
                         </p>
 
                         <h2 className="mt-2 text-3xl sm:text-4xl font-black">
-                            0
+                            {activeData.reduce((acc, currItem) => {
+                                const totalCalories = currItem.caloriesBurned + acc;
+                                return totalCalories;
+                            }, 0)}
                         </h2>
                     </div>
 
@@ -120,10 +130,14 @@ const MyPlanPage = () => {
                     activeData?.length > 0 ? (
 
                         /* Data Available */
-                        <div>
-                            {todaysPlan.map((library: ILibrary) => {
-                                return <LibraryCard key={library.id} library={library} />
+                        <div className="flex flex-col gap-4">
+
+                            {activeData.map((library: ILibrary) => {
+                                return (
+                                    <MyPlanCard key={library.id} library={library} />
+                                );
                             })}
+
                         </div>
 
                     ) : (
